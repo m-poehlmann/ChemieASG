@@ -12,7 +12,7 @@
       --tooltip-color: #fff;
       --tooltip-radius: 6px;
       --tooltip-padding: 6px 8px;
-      --transition: 150ms ease;
+      --transition: 120ms ease;
     }
 
     body {
@@ -42,7 +42,7 @@
     }
 
     .headline h1 {
-      font-size: 2.8rem;
+      font-size: clamp(2.2rem, 8vw, 5.32rem);
       color: gold;
       margin: 0;
     }
@@ -70,7 +70,50 @@
       position: absolute;
       cursor: pointer;
       background: transparent;
-      transition: box-shadow var(--transition);
+      border-radius: 50%;
+    }
+
+    .hotspot::after {
+      content: "";
+      position: absolute;
+      inset: 10%;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.55) 0%, rgba(255, 215, 0, 0.18) 45%, transparent 70%);
+    }
+
+    .hotspot.star::after {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.25) 45%, transparent 70%);
+    }
+
+    .hotspot[aria-label="18"]::after {
+      display: none;
+    }
+
+    .hotspot:hover,
+    .hotspot:focus {
+      outline: none;
+    }
+
+    .hotspot:hover::after,
+    .hotspot:focus::after {
+      animation: singleGlow 1.05s ease-out 3 forwards;
+    }
+
+    @keyframes singleGlow {
+      0% {
+        opacity: 0;
+        transform: scale(0.75);
+      }
+      35% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.05);
+      }
     }
 
     .tooltip {
@@ -93,25 +136,166 @@
     }
 
     .hotspot:hover .tooltip,
-    .hotspot:focus .tooltip {
+    .hotspot:focus .tooltip,
+    .hotspot.active .tooltip {
       opacity: 1;
       transform: translate(-50%, -120%) scale(1);
     }
 
-.tooltip-right {
-  transform: translate(0%, -110%) scale(0.95);
-  transform-origin: bottom left;
-}
+    .tooltip-right {
+      transform: translate(0%, -110%) scale(0.95);
+      transform-origin: bottom left;
+    }
 
-.hotspot:hover .tooltip-right,
-.hotspot:focus .tooltip-right,
-.hotspot.active .tooltip-right {
-  transform: translate(0%, -120%) scale(1);
-}
+    .hotspot:hover .tooltip-right,
+    .hotspot:focus .tooltip-right,
+    .hotspot.active .tooltip-right {
+      transform: translate(0%, -120%) scale(1);
+    }
 
+    .tooltip-left {
+      left: auto;
+      right: 0;
+      transform: translate(0%, -110%) scale(0.95);
+      transform-origin: bottom right;
+    }
 
-    @media (max-width: 420px) {
-      .tooltip { font-size: 0.8rem; }
+    .hotspot:hover .tooltip-left,
+    .hotspot:focus .tooltip-left,
+    .hotspot.active .tooltip-left {
+      transform: translate(0%, -120%) scale(1);
+    }
+
+    .tooltip-bottom {
+      top: 100%;
+      transform: translate(-50%, 10%) scale(0.95);
+      transform-origin: top center;
+    }
+
+    .hotspot:hover .tooltip-bottom,
+    .hotspot:focus .tooltip-bottom,
+    .hotspot.active .tooltip-bottom {
+      transform: translate(-50%, 20%) scale(1);
+    }
+
+    .tooltip-bottom.tooltip-right {
+      transform: translate(0%, 10%) scale(0.95);
+      transform-origin: top left;
+    }
+
+    .hotspot:hover .tooltip-bottom.tooltip-right,
+    .hotspot:focus .tooltip-bottom.tooltip-right,
+    .hotspot.active .tooltip-bottom.tooltip-right {
+      transform: translate(0%, 20%) scale(1);
+    }
+
+    .tooltip-bottom.tooltip-left {
+      transform: translate(0%, 10%) scale(0.95);
+      transform-origin: top right;
+    }
+
+    .hotspot:hover .tooltip-bottom.tooltip-left,
+    .hotspot:focus .tooltip-bottom.tooltip-left,
+    .hotspot.active .tooltip-bottom.tooltip-left {
+      transform: translate(0%, 20%) scale(1);
+    }
+
+    .discovery-counter {
+      position: absolute;
+      left: 1.5%;
+      bottom: 1.5%;
+      color: #555;
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: clamp(0.65rem, 1.5vw, 0.9rem);
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.32;
+      transition: opacity 0.45s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .discovery-counter.visible {
+      opacity: 1;
+    }
+
+    /* Wikipedia-Modal */
+    .wiki-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+
+    .wiki-modal.open {
+      display: flex;
+    }
+
+    .wiki-modal-content {
+      background: #fff;
+      border-radius: 10px;
+      width: min(92vw, 900px);
+      height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .wiki-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #1a1a1a;
+      color: gold;
+      font-weight: 600;
+    }
+
+    .wiki-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wiki-modal-fallback {
+      color: #ccc;
+      font-size: 0.85rem;
+      font-weight: 400;
+      text-decoration: underline;
+    }
+
+    .wiki-modal-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .wiki-modal-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .tooltip {
+        font-size: 0.85rem;
+        white-space: normal;
+        max-width: 170px;
+        text-align: center;
+      }
     }
 
     /* ❄️ Glitzer-Schnee-Effekt */
@@ -156,15 +340,71 @@
     document.body.appendChild(snowflake);
   }
 
-  // 📌 Zwei-Klick-Logik + Tooltip-Korrektur für linke Hotspots
+  // 📌 Zwei-Klick-Logik + Tooltip-Korrektur + Entdecker-Zähler
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".hotspot").forEach(hotspot => {
-      const rect = hotspot.getBoundingClientRect();
-      const tooltip = hotspot.querySelector(".tooltip");
+    const discovered = new Set();
+    const counterEl = document.getElementById("discovery-counter");
+    const totalElements = document.querySelectorAll('.hotspot:not([aria-label="18"])').length;
+    let counterTimer = null;
 
-      // Wenn Hotspot sehr weit links liegt → Tooltip nach rechts verschieben
-      if (rect.left < 120) {   // Wert anpassen, je nachdem wie weit rechts du es haben willst
+    const showCounterTemporarily = () => {
+      if (!counterEl) return;
+      counterEl.textContent = `Du hast ${discovered.size} von ${totalElements} Elementen entdeckt!`;
+      counterEl.classList.add("visible");
+      clearTimeout(counterTimer);
+      counterTimer = setTimeout(() => {
+        counterEl.classList.remove("visible");
+      }, 5000);
+    };
+
+    if (counterEl) {
+      counterEl.textContent = `Du hast 0 von ${totalElements} Elementen entdeckt!`;
+    }
+
+    const wikiModal = document.getElementById("wiki-modal");
+    const wikiFrame = document.getElementById("wiki-modal-frame");
+    const wikiTitle = document.getElementById("wiki-modal-title");
+    const wikiFallback = document.getElementById("wiki-modal-fallback");
+    const wikiClose = document.getElementById("wiki-modal-close");
+
+    const openWikiModal = (element) => {
+      if (!wikiModal || !wikiFrame) return;
+      const encoded = encodeURIComponent(element);
+      wikiTitle.textContent = element;
+      wikiFrame.src = "https://de.m.wikipedia.org/wiki/" + encoded;
+      wikiFallback.href = "https://de.wikipedia.org/wiki/" + encoded;
+      wikiModal.classList.add("open");
+    };
+
+    const closeWikiModal = () => {
+      if (!wikiModal || !wikiFrame) return;
+      wikiModal.classList.remove("open");
+      wikiFrame.src = "about:blank";
+    };
+
+    if (wikiClose) wikiClose.addEventListener("click", closeWikiModal);
+    if (wikiModal) {
+      wikiModal.addEventListener("click", (e) => {
+        if (e.target === wikiModal) closeWikiModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeWikiModal();
+    });
+
+    document.querySelectorAll(".hotspot").forEach(hotspot => {
+      const tooltip = hotspot.querySelector(".tooltip");
+      const leftPct = parseFloat(hotspot.style.left);
+      const topPct = parseFloat(hotspot.style.top);
+
+      // Randkorrektur unabhängig von der Bildschirmbreite (anhand %-Position)
+      if (leftPct < 20) {
         tooltip.classList.add("tooltip-right");
+      } else if (leftPct > 65) {
+        tooltip.classList.add("tooltip-left");
+      }
+      if (topPct < 12) {
+        tooltip.classList.add("tooltip-bottom");
       }
 
       let activated = false;
@@ -176,20 +416,26 @@
           hotspot.classList.add("active");
           activated = true;
 
-          // nach einigen Sekunden zurücksetzen
+          // nach einigen Sekunden zurücksetzen + Fokus entfernen
           setTimeout(() => {
             activated = false;
             hotspot.classList.remove("active");
+            hotspot.blur();
           }, 3000);
         } else {
-          // zweiter Klick: Wikipedia öffnen
+          // zweiter Klick: Wikipedia-Modal öffnen + Zähler aktualisieren
+          const label = hotspot.getAttribute("aria-label");
+          if (label && label !== "18") {
+            discovered.add(label);
+            showCounterTemporarily();
+          }
           const element = hotspot.dataset.element;
           if (element) {
-            const url = "https://de.wikipedia.org/wiki/" + encodeURIComponent(element);
-            window.open(url, "_blank");
+            openWikiModal(element);
           }
           activated = false;
           hotspot.classList.remove("active");
+          hotspot.blur();
         }
       });
     });
@@ -199,96 +445,95 @@
 
   <div class="wrap">
     <div class="headline">
-      <h1>Wir funkeln und leuchten!</h1>
-      <div class="subline">Finde uns!</div>
+      <h1>Elements of ASG</h1>
     </div>
 
     <div class="image-container" aria-label="Chemistree ASG 2025">
       <img src="image.jpg" alt="Chemistree ASG 2025" />
 
       <!-- Hotspots mit Elementen -->
-      <a class="hotspot" href="#" aria-label="1" data-element="Silicium"
+      <a class="hotspot star" href="#" aria-label="1" data-element="Silicium"
          style="left:11.875%; top:0.528%; width:16.125%; height:10.026%;">
         <span class="tooltip">S.Wendt</span>
       </a>
 
-      <a class="hotspot" href="#" aria-label="2" data-element="Yttrium"
+      <a class="hotspot star" href="#" aria-label="2" data-element="Yttrium"
          style="left:70.000%; top:0.352%; width:14.375%; height:9.499%;">
         <span class="tooltip">Y.Ok (nicht mehr am ASG)</span>
       </a>
 
-      <a class="hotspot" href="#" aria-label="5" data-element="Bor"
+      <a class="hotspot star" href="#" aria-label="5" data-element="Bor"
          style="left:80.625%; top:18.118%; width:13.125%; height:10.026%;">
-        <span class="tooltip">H.Bytomski</span>
+        <span class="tooltip">H.Bytomski (nicht mehr am ASG)</span>
       </a>
 
-      <a class="hotspot" href="#" aria-label="3" data-element="Wasserstoff"
+      <a class="hotspot star" href="#" aria-label="3" data-element="Wasserstoff"
          style="left:14.000%; top:23.571%; width:15.375%; height:10.202%;">
         <span class="tooltip">F.Hüttinger</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="4" data-element="Sauerstoff"
-         style="left:36.125%; top:25.682%; width:6.500%; height:4.925%;">
+         style="left:37.100%; top:25.682%; width:5.000%; height:6.500%;">
         <span class="tooltip">K.Ohlrogge</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="8" data-element="Schwefel"
-         style="left:56.500%; top:31.135%; width:6.625%; height:5.101%;">
+         style="left:57.000%; top:31.135%; width:5.000%; height:6.500%;">
         <span class="tooltip">A.Schwabe (nicht mehr am ASG)</span>
       </a>
 
-      <a class="hotspot" href="#" aria-label="9" data-element="Cobalt"
+      <a class="hotspot star" href="#" aria-label="9" data-element="Cobalt"
          style="left:74.750%; top:31.750%; width:13.750%; height:9.323%;">
         <span class="tooltip">D.Kostelnik</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="7" data-element="Kalium"
-         style="left:36.250%; top:36.500%; width:7.125%; height:5.629%;">
+         style="left:37.100%; top:36.500%; width:5.000%; height:6.500%;">
         <span class="tooltip">S.Kähler-Lormann</span>
       </a>
 
-      <a class="hotspot" href="#" aria-label="6" data-element="Mangan"
-         style="left:4.625%; top:38.347%; width:14.750%; height:8.971%;">
+      <a class="hotspot star" href="#" aria-label="6" data-element="Mangan"
+         style="left:5.625%; top:38.347%; width:14.750%; height:8.971%;">
         <span class="tooltip">P.Martin</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="10" data-element="Gallium"
-         style="left:70.500%; top:41.953%; width:6.125%; height:5.013%;">
+         style="left:70.800%; top:41.953%; width:5.000%; height:6.500%;">
         <span class="tooltip">M.Grassmann (nicht mehr am ASG)</span>
       </a>
 
-      <a class="hotspot" href="#" aria-label="11" data-element="Ruthenium"
+      <a class="hotspot star" href="#" aria-label="11" data-element="Ruthenium"
          style="left:85.875%; top:46.262%; width:14.125%; height:9.675%;">
-        <span class="tooltip">R.Walther</span>
+        <span class="tooltip">R.Walther (nicht mehr am ASG)</span>
       </a>
 
             <a class="hotspot" href="#" aria-label="12" data-element="Molybdän"
-         style="left:29.750%; top:52.595%; width:7.000%; height:5.365%;">
+         style="left:31.100%; top:52.595%; width:5.000%; height:6.500%;">
         <span class="tooltip">C.Mohr-Folberth (nicht mehr am ASG)</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="13" data-element="Barium"
-         style="left:49.750%; top:58.223%; width:6.875%; height:4.837%;">
+         style="left:51.000%; top:58.223%; width:5.000%; height:6.500%;">
         <span class="tooltip">W.Baumüller (nicht mehr am ASG)</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="14" data-element="Promethium"
-         style="left:84.000%; top:58.223%; width:6.500%; height:5.101%;">
+         style="left:85.700%; top:58.223%; width:5.000%; height:6.500%;">
         <span class="tooltip">M.Pöhlmann</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="17" data-element="Radon"
-         style="left:84.125%; top:68.690%; width:6.375%; height:5.189%;">
+         style="left:85.700%; top:68.690%; width:5.000%; height:6.500%;">
         <span class="tooltip">A.Ricklinkat (nicht mehr am ASG)</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="15" data-element="Wolfram"
-         style="left:2.625%; top:68.865%; width:7.000%; height:5.013%;">
+         style="left:5.000%; top:68.865%; width:5.000%; height:6.500%;">
         <span class="tooltip">K.Wanka</span>
       </a>
 
       <a class="hotspot" href="#" aria-label="16" data-element="Tellur"
-         style="left:49.750%; top:68.865%; width:7.375%; height:5.365%;">
+         style="left:51.000%; top:68.865%; width:5.000%; height:6.500%;">
         <span class="tooltip">C.Triebel</span>
       </a>
 
@@ -297,16 +542,57 @@
         <span class="tooltip">Eine frohe Adventszeit euch allen!</span>
       </a>
 
-      <a class="hotspot" href="#" aria-label="19" data-element="Gold"
+      <a class="hotspot star" href="#" aria-label="19" data-element="Gold"
         style="left:45.875%; top:3.342%; width:10.25%; height:7.476%;">
         <span class="tooltip">D.König (nicht mehr am ASG)</span>
       </a>
 
-      <a class="hotspot" href="#" aria-label="20" data-element="Phosphor"
+      <a class="hotspot star" href="#" aria-label="20" data-element="Phosphor"
        style="left:3.0%; top:19.701%; width:11.25%; height:8.355%;">
         <span class="tooltip">S.Schuster-Pioro</span>
       </a>
+
+      <!-- Weiße Schneeflocken -->
+      <a class="hotspot" href="#" aria-label="21" data-element="Samarium"
+         style="left:31.5%; top:1.5%; width:14.5%; height:9.5%;">
+        <span class="tooltip">K.Schmid</span>
+      </a>
+
+      <a class="hotspot" href="#" aria-label="22" data-element="Scandium"
+         style="left:85.5%; top:1.0%; width:14.0%; height:9.5%;">
+        <span class="tooltip">T.Schnapp</span>
+      </a>
+
+      <a class="hotspot" href="#" aria-label="23" data-element="Lithium"
+         style="left:23.5%; top:16.5%; width:14.5%; height:9.5%;">
+        <span class="tooltip">M.Lepper</span>
+      </a>
+
+      <a class="hotspot" href="#" aria-label="24" data-element="Hafnium"
+         style="left:63.5%; top:22.0%; width:14.5%; height:9.5%;">
+        <span class="tooltip">F.Hudler</span>
+      </a>
+
+      <a class="hotspot" href="#" aria-label="25" data-element="Germanium"
+         style="left:3.0%; top:49.5%; width:14.5%; height:9.5%;">
+        <span class="tooltip">G.Shabalin</span>
+      </a>
+
+      <div id="discovery-counter" class="discovery-counter">Du hast 0 von 24 Elementen entdeckt!</div>
            
+    </div>
+  </div>
+
+  <div id="wiki-modal" class="wiki-modal" role="dialog" aria-modal="true" aria-labelledby="wiki-modal-title">
+    <div class="wiki-modal-content">
+      <div class="wiki-modal-header">
+        <span id="wiki-modal-title">Element</span>
+        <div class="wiki-modal-actions">
+          <a id="wiki-modal-fallback" class="wiki-modal-fallback" href="#" target="_blank" rel="noopener">In neuem Tab öffnen</a>
+          <button id="wiki-modal-close" class="wiki-modal-close" type="button" aria-label="Schließen">&times;</button>
+        </div>
+      </div>
+      <iframe id="wiki-modal-frame" class="wiki-modal-frame" src="about:blank" title="Wikipedia"></iframe>
     </div>
   </div>
 </body>
